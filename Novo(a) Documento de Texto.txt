@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento - Valores e Lista de Materiais</title>
+  <style>
+    /* =========================================
+       ESTILOS DE TELA (INTERFACE DE ATENDIMENTO)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      gap: 24px;
+    }
+
+    /* Container que coloca os dois painéis lado a lado */
+    .container-paineis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 960px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .container-paineis {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+    }
+
+    .painel-controle {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .painel-topo {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .painel-controle h2 {
+      font-size: 16px;
+      color: #1f2937;
+      text-transform: uppercase;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .grid-seletores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 450px) {
+      .grid-seletores {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grupo-input {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #fff;
+      cursor: pointer;
+      color: #111;
+      width: 100%;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #1f2937;
+    }
+
+    .botoes-acao {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-imprimir {
+      background-color: #1f2937;
+      color: #ffffff;
+    }
+
+    .btn-pdf {
+      background-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #ffffff;
+    }
+
+    .btn-copiar {
+      grid-column: span 2;
+      background-color: #e5e7eb;
+      color: #1f2937;
+      padding: 9px;
+      font-size: 13px;
+    }
+
+    /* =========================================
+       CUPOM / ÁREA DE IMPRESSÃO (80MM TÉRMICA)
+       ========================================= */
+    .wrapper-cupom {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    #cupom-impressao {
+      width: 72mm; /* Largura segura para Bluetek 80mm */
+      background: #fff;
+      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .linha-topo {
+      border-top: 2px solid #000;
+      width: 65%;
+      margin: 0 auto 8px auto;
+    }
+
+    .subtitulo-categoria {
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    .titulo-turma {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .faixa-destaque {
+      background-color: #000 !important;
+      color: #fff !important;
+      text-align: center;
+      padding: 5px 4px;
+      font-weight: bold;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .faixa-destaque span.sublinhado {
+      text-decoration: underline;
+    }
+
+    .asteriscos {
+      text-align: center;
+      letter-spacing: 1px;
+      font-size: 12px;
+      margin: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .mensalidade {
+      text-align: center;
+      font-size: 13.5px;
+      margin: 6px 0 10px 0;
+    }
+
+    .obs-texto {
+      font-size: 11.5px;
+      text-align: left;
+      margin: 8px 0;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .titulo-material {
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+      margin: 6px 0 4px 0;
+      text-transform: uppercase;
+    }
+
+    table.tabela-valores {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    table.tabela-valores td {
+      border: 1px solid #000;
+      padding: 4px 5px;
+      vertical-align: middle;
+    }
+
+    table.tabela-valores td.col-esq {
+      width: 38%;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    table.tabela-valores td.col-dir {
+      width: 62%;
+      text-align: center;
+    }
+
+    /* =========================================
+       REGRAS EXCLUSIVAS PARA IMPRESSORA TÉRMICA
+       ========================================= */
+    @media print {
+      @page {
+        size: 80mm auto;
+        margin: 0mm;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+
+      .container-paineis {
+        display: none !important;
+      }
+
+      .wrapper-cupom {
+        box-shadow: none;
+        padding: 3mm 4mm;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      #cupom-impressao {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTAINER COM OS DOIS PAINÉIS LADO A LADO -->
+  <div class="container-paineis">
+    
+    <!-- PAINEL 1: TABELA DE VALORES -->
+    <div class="painel-controle">
+      <div class="painel-topo">
+        <h2>Tabela de Valores - Atendimento</h2>
+        
+        <div class="grid-seletores">
+          <div class="grupo-input">
+            <label for="seletor-categoria">1. Categoria:</label>
+            <select id="seletor-categoria" onchange="aoMudarCategoria()">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <div class="grupo-input">
+            <label for="seletor-turma">2. Turma:</label>
+            <select id="seletor-turma" onchange="atualizarVisualizacao()">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <button class="btn-imprimir" onclick="window.print()">
+          🖨️ Imprimir (80mm)
+        </button>
+        <button class="btn-whatsapp" onclick="enviarWhatsAppValores()">
+          💬 Enviar WhatsApp
+        </button>
+        <button class="btn-copiar" id="btn-copiar-valores" onclick="copiarTextoValores()">
+          📋 Copiar texto para WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- PAINEL 2: LISTA DE MATERIAIS (PDF) -->
+    <div class="painel-controle">
+      <div class="painel-topo">
+        <h2>Lista de Materiais (PDF)</h2>
+        
+        <div class="grupo-input">
+          <label for="seletor-lista-material">Selecione a Turma:</label>
+          <select id="seletor-lista-material">
+            <!-- Preenchido via JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <button class="btn-pdf" onclick="abrirPdfMaterial()">
+          📄 Abrir / Imprimir PDF
+        </button>
+        <button class="btn-whatsapp" onclick="enviarWhatsAppMaterial()">
+          💬 Enviar via WhatsApp
+        </button>
+        <button class="btn-copiar" id="btn-copiar-material" onclick="copiarLinkMaterial()">
+          🔗 Copiar link da lista (PDF)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRÉ-VISUALIZAÇÃO E ÁREA DE IMPRESSÃO DO CUPOM -->
+  <div class="wrapper-cupom">
+    <div id="cupom-impressao">
+      <div class="linha-topo"></div>
+      
+      <div class="subtitulo-categoria" id="view-categoria">ENSINO FUNDAMENTAL I</div>
+      <div class="titulo-turma" id="view-turma">1º AO 5º ANO</div>
+      
+      <div class="faixa-destaque">
+        <span class="sublinhado">MATRÍCULA</span> <span id="view-matricula-texto">ATÉ O<br>DIA 23/12 – R$ 600,73</span>
+      </div>
+
+      <div class="asteriscos">**********************************</div>
+
+      <div class="mensalidade">
+        <strong>MENSALIDADE</strong> – <span id="view-mensalidade">R$ 654,79</span>
+      </div>
+
+      <div class="obs-texto" id="view-obs">
+        OBS: EFETUANDO O PAGAMENTO ATÉ O DIA 15 DE CADA MÊS, TEM 5% DE DESCONTO, APÓS O DIA 15 ATÉ O DIA 28 TEM 2,5% DE DESCONTO NAS MENSALIDADES.
+      </div>
+
+      <div class="asteriscos">**********************************</div>
+
+      <div class="titulo-material">MATERIAL DIDÁTICO</div>
+
+      <table class="tabela-valores">
+        <tr>
+          <td class="col-esq">VALOR REAL<br>DO LIVRO</td>
+          <td class="col-dir" id="view-livro-real">R$ 2.066,23</td>
+        </tr>
+        <tr>
+          <td class="col-esq">À VISTA</td>
+          <td class="col-dir" id="view-livro-vista">R$ 1.859,60</td>
+        </tr>
+        <tr>
+          <td class="col-esq">NO BOLETO</td>
+          <td class="col-dir" id="view-livro-boleto">
+            <strong>ENTRADA DE</strong> R$ 619,86<br>
+            <strong>6X</strong> DE R$ 241,06
+          </td>
+        </tr>
+        <tr>
+          <td class="col-esq">CARTÃO EM<br>10X</td>
+          <td class="col-dir" id="view-livro-cartao">
+            R$ 215,81 (<strong>R$ 2.158,10</strong>)
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    /* =================================================================
+       1. BANCO DE DADOS: TABELA DE VALORES
+       ================================================================= */
+    const obsPadrao = "OBS: EFETUANDO O PAGAMENTO ATÉ O DIA 15 DE CADA MÊS, TEM 5% DE DESCONTO, APÓS O DIA 15 ATÉ O DIA 28 TEM 2,5% DE DESCONTO NAS MENSALIDADES.";
+
+    const estruturaEscolar = [
+      {
+        categoria: "EDUCAÇÃO INFANTIL",
+        turmas: [
+          {
+            nome: "MATERNAL II",
+            matriculaPrazo: "ATÉ O DIA 23/12",
+            matriculaValor: "R$ 726,67",
+            mensalidade: "R$ 813,87",
+            obs: obsPadrao,
+            livroReal: "R$ 1.535,48",
+            livroVista: "R$ 1.381,93",
+            boletoEntrada: "R$ 614,19",
+            boletoParcelas: "6X DE R$ 153,54",
+            cartaoParcela: "R$ 160,38",
+            cartaoTotal: "R$ 1.603,80"
+          },
+          {
+            nome: "MATERNAL III",
+            matriculaPrazo: "ATÉ O DIA 23/12",
+            matriculaValor: "R$ 593,30",
+            mensalidade: "R$ 664,50",
+            obs: obsPadrao,
+            livroReal: "R$ 1.447,63",
+            livroVista: "R$ 1.302,86",
+            boletoEntrada: "R$ 579,05",
+            boletoParcelas: "6X DE R$ 144,76",
+            cartaoParcela: "R$ 51,20",
+            cartaoTotal: "R$ 1.12,04"
+          },
+          {
+            nome: "I E II PERÍODO",
+            matriculaPrazo: "ATÉ O DIA 23/12",
+            matriculaValor: "R$ 593,30",
+            mensalidade: "R$ 664,50",
+            obs: obsPadrao,
+            livroReal: "R$ 1.281,94",
+            livroVista: "R$ 1.153,74",
+            boletoEntrada: "R$ 512,77",
+            boletoParcelas: "6X DE R$ 128,19",
+            cartaoParcela: "R$ 133,89",
+            cartaoTotal: "R$ 1.338,98"
+          }
+        ]
+      },
+      {
+        categoria: "ENSINO FUNDAMENTAL I",
+        turmas: [
+          {
+            nome: "1º AO 5º ANO",
+            matriculaPrazo: "ATÉ O DIA 23/12",
+            matriculaValor: "R$ 654,79",
+            mensalidade: "R$ 733,36",
+            obs: obsPadrao,
+            livroReal: "R$ 2.262,52",
+            livroVista: "R$ 2.036,26",
+            boletoEntrada: "R$ 905,00",
+            boletoParcelas: "6X DE R$ 226,25",
+            cartaoParcela: "R$ 236,32",
+            cartaoTotal: "R$ 2.363,20",
+          }
+        ]
+      },
+      {
+        categoria: "ENSINO FUNDAMENTAL II",
+        turmas: [
+          {
+            nome: "6º AO 9º ANO",
+            matriculaPrazo: "ATÉ O DIA 23/12",
+            matriculaValor: "R$ 758,59",
+            mensalidade: "R$ 849,62",
+            obs: obsPadrao,
+            livroReal: "R$ 2.465,51",
+            livroVista: "R$ 2.219,00",
+            boletoEntrada: "R$ 986,20",
+            boletoParcelas: "6X DE R$ 246,55",
+            cartaoParcela: "R$ 257,52",
+            cartaoTotal: "R$ 2.575,22"
+          }
+        ]
+      }
+    ];
+
+    /* =================================================================
+       2. BANCO DE DADOS: LISTAS DE MATERIAIS EM PDF
+       Coloque os PDFs na mesma pasta (ex: "pdfs/maternal-2.pdf")
+       ou cole o link completo (ex: "https://seusite.com/pdfs/1-ano.pdf")
+       ================================================================= */
+    const listasMateriais = [
+      { grupo: "Educação Infantil", turma: "MATERNAL II", arquivoPdf: "pdfs/maternal-2.pdf" },
+      { grupo: "Educação Infantil", turma: "MATERNAL III", arquivoPdf: "pdfs/maternal-3.pdf" },
+      { grupo: "Educação Infantil", turma: "I PERÍODO", arquivoPdf: "pdfs/1-periodo.pdf" },
+      { grupo: "Educação Infantil", turma: "II PERÍODO", arquivoPdf: "pdfs/2-periodo.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "1º ANO", arquivoPdf: "pdfs/1-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "2º ANO", arquivoPdf: "pdfs/2-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "3º ANO", arquivoPdf: "pdfs/3-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "4º ANO", arquivoPdf: "pdfs/4-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "5º ANO", arquivoPdf: "pdfs/5-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "6º ANO", arquivoPdf: "pdfs/6-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "7º ANO", arquivoPdf: "pdfs/7-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "8º ANO", arquivoPdf: "pdfs/8-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "9º ANO", arquivoPdf: "pdfs/9-ano.pdf" }
+    ];
+
+    /* =================================================================
+       LÓGICA DE FUNCIONAMENTO
+       ================================================================= */
+    const seletorCategoria = document.getElementById("seletor-categoria");
+    const seletorTurma = document.getElementById("seletor-turma");
+    const seletorListaMaterial = document.getElementById("seletor-lista-material");
+
+    function inicializar() {
+      // Preenche Categorias de Valores
+      estruturaEscolar.forEach((item, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = item.categoria;
+        seletorCategoria.appendChild(option);
+      });
+
+      seletorCategoria.value = 1; // Inicia no Fundamental I
+      aoMudarCategoria();
+
+      // Preenche Turmas da Lista de Materiais agrupadas por segmento
+      const grupos = {};
+      listasMateriais.forEach((item, index) => {
+        if (!grupos[item.grupo]) {
+          const optgroup = document.createElement("optgroup");
+          optgroup.label = item.grupo;
+          grupos[item.grupo] = optgroup;
+          seletorListaMaterial.appendChild(optgroup);
+        }
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = item.turma;
+        grupos[item.grupo].appendChild(option);
+      });
+    }
+
+    function aoMudarCategoria() {
+      const catIndex = seletorCategoria.value;
+      const turmas = estruturaEscolar[catIndex].turmas;
+
+      seletorTurma.innerHTML = "";
+      turmas.forEach((turma, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = turma.nome;
+        seletorTurma.appendChild(option);
+      });
+
+      atualizarVisualizacao();
+    }
+
+    function getDadosAtuais() {
+      const catObj = estruturaEscolar[seletorCategoria.value];
+      const turmaObj = catObj.turmas[seletorTurma.value];
+      return { categoria: catObj.categoria, ...turmaObj };
+    }
+
+    function atualizarVisualizacao() {
+      const d = getDadosAtuais();
+
+      document.getElementById("view-categoria").textContent = d.categoria;
+      document.getElementById("view-turma").textContent = d.nome;
+      document.getElementById("view-matricula-texto").innerHTML = 
+        `${d.matriculaPrazo.replace("ATÉ O ", "ATÉ O<br>")} – ${d.matriculaValor}`;
+      document.getElementById("view-mensalidade").textContent = d.mensalidade;
+      document.getElementById("view-obs").textContent = d.obs;
+      
+      document.getElementById("view-livro-real").textContent = d.livroReal;
+      document.getElementById("view-livro-vista").textContent = d.livroVista;
+      
+      const partesBoleto = d.boletoParcelas.split(" DE ");
+      document.getElementById("view-livro-boleto").innerHTML = 
+        `<strong>ENTRADA DE</strong> ${d.boletoEntrada}<br><strong>${partesBoleto[0]}</strong> DE ${partesBoleto[1] || ""}`;
+      
+      document.getElementById("view-livro-cartao").innerHTML = 
+        `${d.cartaoParcela} (<strong>${d.cartaoTotal}</strong>)`;
+    }
+
+    // --- Ações da Tabela de Valores ---
+    function gerarTextoWhatsApp() {
+      const d = getDadosAtuais();
+      return `*${d.categoria} - ${d.nome}*\n` +
+             `📌 *MATRÍCULA (${d.matriculaPrazo}):* ${d.matriculaValor}\n\n` +
+             `💳 *MENSALIDADE:* ${d.mensalidade}\n` +
+             `_${d.obs}_\n\n` +
+             `📚 *MATERIAL DIDÁTICO*\n` +
+             `• *Valor Real:* ${d.livroReal}\n` +
+             `• *À Vista:* ${d.livroVista}\n` +
+             `• *No Boleto:* Entrada de ${d.boletoEntrada} + ${d.boletoParcelas}\n` +
+             `• *Cartão em 10x:* ${d.cartaoParcela} (Total: ${d.cartaoTotal})`;
+    }
+
+    function enviarWhatsAppValores() {
+      const texto = encodeURIComponent(gerarTextoWhatsApp());
+      window.open(`https://api.whatsapp.com/send?text=${texto}`, "_blank");
+    }
+
+    function copiarTextoValores() {
+      navigator.clipboard.writeText(gerarTextoWhatsApp()).then(() => {
+        feedbackBotao("btn-copiar-valores", "✅ Texto copiado!");
+      });
+    }
+
+    // --- Ações da Lista de Materiais (PDF) ---
+    function getUrlCompletaPdf() {
+      const item = listasMateriais[seletorListaMaterial.value];
+      // Converte caminho relativo em URL completa automaticamente caso esteja hospedado online
+      const urlCompleta = new URL(item.arquivoPdf, window.location.href).href;
+      return { turma: item.turma, url: urlCompleta, caminho: item.arquivoPdf };
+    }
+
+    function abrirPdfMaterial() {
+      const pdf = getUrlCompletaPdf();
+      window.open(pdf.caminho, "_blank");
+    }
+
+    function enviarWhatsAppMaterial() {
+      const pdf = getUrlCompletaPdf();
+      const mensagem = `📚 *LISTA DE MATERIAIS - ${pdf.turma}*\n\nAcesse o arquivo PDF pelo link abaixo:\n${pdf.url}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensagem)}`, "_blank");
+    }
+
+    function copiarLinkMaterial() {
+      const pdf = getUrlCompletaPdf();
+      navigator.clipboard.writeText(pdf.url).then(() => {
+        feedbackBotao("btn-copiar-material", "✅ Link copiado!");
+      });
+    }
+
+    function feedbackBotao(idBotao, textoSucesso) {
+      const btn = document.getElementById(idBotao);
+      const original = btn.textContent;
+      btn.textContent = textoSucesso;
+      setTimeout(() => btn.textContent = original, 2000);
+    }
+
+    inicializar();
+  </script>
+</body>
+</html>
