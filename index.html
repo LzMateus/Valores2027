@@ -381,13 +381,13 @@
       <div class="titulo-turma" id="view-turma">1º AO 5º ANO</div>
       
       <div class="faixa-destaque">
-        <span class="sublinhado">MATRÍCULA</span> <span id="view-matricula-texto">ATÉ O<br>DIA 23/12 – R$ 600,73</span>
+        <span class="sublinhado">MATRÍCULA</span> <span id="view-matricula-texto">ATÉ O<br>DIA 23/12 – R$ 654,79</span>
       </div>
 
       <div class="asteriscos">**********************************</div>
 
       <div class="mensalidade">
-        <strong>MENSALIDADE</strong> – <span id="view-mensalidade">R$ 654,79</span>
+        <strong>MENSALIDADE</strong> – <span id="view-mensalidade">R$ 733,36</span>
       </div>
 
       <div class="obs-texto" id="view-obs">
@@ -401,23 +401,23 @@
       <table class="tabela-valores">
         <tr>
           <td class="col-esq">VALOR REAL<br>DO LIVRO</td>
-          <td class="col-dir" id="view-livro-real">R$ 2.066,23</td>
+          <td class="col-dir" id="view-livro-real">R$ 2.262,52</td>
         </tr>
         <tr>
           <td class="col-esq">À VISTA</td>
-          <td class="col-dir" id="view-livro-vista">R$ 1.859,60</td>
+          <td class="col-dir" id="view-livro-vista">R$ 2.036,26</td>
         </tr>
         <tr>
           <td class="col-esq">NO BOLETO</td>
           <td class="col-dir" id="view-livro-boleto">
-            <strong>ENTRADA DE</strong> R$ 619,86<br>
-            <strong>6X</strong> DE R$ 241,06
+            <strong>ENTRADA DE</strong> R$ 905,00<br>
+            <strong>6X</strong> DE R$ 226,25
           </td>
         </tr>
         <tr>
           <td class="col-esq">CARTÃO EM<br>10X</td>
           <td class="col-dir" id="view-livro-cartao">
-            R$ 215,81 (<strong>R$ 2.158,10</strong>)
+            R$ 236,32 (<strong>R$ 2.363,20</strong>)
           </td>
         </tr>
       </table>
@@ -457,8 +457,8 @@
             livroVista: "R$ 1.302,86",
             boletoEntrada: "R$ 579,05",
             boletoParcelas: "6X DE R$ 144,76",
-            cartaoParcela: "R$ 51,20",
-            cartaoTotal: "R$ 1.12,04"
+            cartaoParcela: "R$ 151,20",
+            cartaoTotal: "R$ 1.512,04"
           },
           {
             nome: "I E II PERÍODO",
@@ -489,7 +489,7 @@
             boletoEntrada: "R$ 905,00",
             boletoParcelas: "6X DE R$ 226,25",
             cartaoParcela: "R$ 236,32",
-            cartaoTotal: "R$ 2.363,20",
+            cartaoTotal: "R$ 2.363,20"
           }
         ]
       },
@@ -514,24 +514,22 @@
     ];
 
     /* =================================================================
-       2. BANCO DE DADOS: LISTAS DE MATERIAIS EM PDF
-       Coloque os PDFs na mesma pasta (ex: "pdfs/maternal-2.pdf")
-       ou cole o link completo (ex: "https://seusite.com/pdfs/1-ano.pdf")
+       2. BANCO DE DADOS: LISTAS DE MATERIAIS EM PDF (NA RAIZ)
        ================================================================= */
     const listasMateriais = [
-      { grupo: "Educação Infantil", turma: "MATERNAL II", arquivoPdf: "pdfs/maternal-2.pdf" },
-      { grupo: "Educação Infantil", turma: "MATERNAL III", arquivoPdf: "pdfs/maternal-3.pdf" },
-      { grupo: "Educação Infantil", turma: "I PERÍODO", arquivoPdf: "pdfs/1-periodo.pdf" },
-      { grupo: "Educação Infantil", turma: "II PERÍODO", arquivoPdf: "pdfs/2-periodo.pdf" },
-      { grupo: "Ensino Fundamental I", turma: "1º ANO", arquivoPdf: "pdfs/1-ano.pdf" },
-      { grupo: "Ensino Fundamental I", turma: "2º ANO", arquivoPdf: "pdfs/2-ano.pdf" },
-      { grupo: "Ensino Fundamental I", turma: "3º ANO", arquivoPdf: "pdfs/3-ano.pdf" },
-      { grupo: "Ensino Fundamental I", turma: "4º ANO", arquivoPdf: "pdfs/4-ano.pdf" },
-      { grupo: "Ensino Fundamental I", turma: "5º ANO", arquivoPdf: "pdfs/5-ano.pdf" },
-      { grupo: "Ensino Fundamental II", turma: "6º ANO", arquivoPdf: "pdfs/6-ano.pdf" },
-      { grupo: "Ensino Fundamental II", turma: "7º ANO", arquivoPdf: "pdfs/7-ano.pdf" },
-      { grupo: "Ensino Fundamental II", turma: "8º ANO", arquivoPdf: "pdfs/8-ano.pdf" },
-      { grupo: "Ensino Fundamental II", turma: "9º ANO", arquivoPdf: "pdfs/9-ano.pdf" }
+      { grupo: "Educação Infantil", turma: "MATERNAL II", arquivoPdf: "maternal-2.pdf" },
+      { grupo: "Educação Infantil", turma: "MATERNAL III", arquivoPdf: "maternal-3.pdf" },
+      { grupo: "Educação Infantil", turma: "I PERÍODO", arquivoPdf: "1-periodo.pdf" },
+      { grupo: "Educação Infantil", turma: "II PERÍODO", arquivoPdf: "2-periodo.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "1º ANO", arquivoPdf: "1-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "2º ANO", arquivoPdf: "2-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "3º ANO", arquivoPdf: "3-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "4º ANO", arquivoPdf: "4-ano.pdf" },
+      { grupo: "Ensino Fundamental I", turma: "5º ANO", arquivoPdf: "5-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "6º ANO", arquivoPdf: "6-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "7º ANO", arquivoPdf: "7-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "8º ANO", arquivoPdf: "8-ano.pdf" },
+      { grupo: "Ensino Fundamental II", turma: "9º ANO", arquivoPdf: "9-ano.pdf" }
     ];
 
     /* =================================================================
@@ -639,7 +637,6 @@
     // --- Ações da Lista de Materiais (PDF) ---
     function getUrlCompletaPdf() {
       const item = listasMateriais[seletorListaMaterial.value];
-      // Converte caminho relativo em URL completa automaticamente caso esteja hospedado online
       const urlCompleta = new URL(item.arquivoPdf, window.location.href).href;
       return { turma: item.turma, url: urlCompleta, caminho: item.arquivoPdf };
     }
